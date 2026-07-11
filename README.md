@@ -60,6 +60,22 @@ NEXT_PUBLIC_WHATSAPP_NUMBER=919876543210
 
 Use international format, **digits only** — country code + number, no `+`, spaces or dashes.
 
+## SEO
+
+Built-in, generated automatically from `NEXT_PUBLIC_SITE_URL`:
+
+- Rich `<title>` + meta description, keywords, canonical URL (`app/layout.jsx`)
+- Open Graph + Twitter (`summary_large_image`) tags for social sharing
+- `robots.txt` (`app/robots.js`) and `sitemap.xml` (`app/sitemap.js`)
+- JSON-LD structured data (`SoftwareApplication`) for rich results
+- Favicon (`app/icon.svg`), semantic headings (one `<h1>`, section `<h2>`s)
+
+**To finish going live:**
+1. Set `NEXT_PUBLIC_SITE_URL` to your real domain and rebuild.
+2. (Optional) Drop a 1200×630 image at `app/opengraph-image.png` for rich link previews.
+3. Verify the site in [Google Search Console](https://search.google.com/search-console) and
+   submit `https://your-domain/sitemap.xml`.
+
 ## Notes
 
 - Icons: [lucide-react](https://lucide.dev)
