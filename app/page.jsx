@@ -30,6 +30,15 @@ import {
   Bot,
   MessageCircle,
   Send,
+  Database,
+  Lock,
+  Server,
+  Rocket,
+  UserPlus,
+  Settings2,
+  HelpCircle,
+  Check,
+  Zap,
 } from "lucide-react";
 
 /* ---------------------------------------------------------------- Hero */
@@ -602,6 +611,284 @@ function Roles() {
   );
 }
 
+/* ---------------------------------------------------------- How it works */
+const STEPS = [
+  {
+    icon: UserPlus,
+    title: "Onboard your school",
+    desc: "We register your organization and create your first admin login in minutes.",
+  },
+  {
+    icon: Settings2,
+    title: "Set up classes & staff",
+    desc: "Add classes, sections, subjects and teachers — or bulk-import from a spreadsheet.",
+  },
+  {
+    icon: Users,
+    title: "Bring in students",
+    desc: "Enroll students with photos, guardians and houses. Roll numbers and ID cards included.",
+  },
+  {
+    icon: Rocket,
+    title: "Go live for everyone",
+    desc: "Teachers post homework, mark attendance and results; students and parents follow along.",
+  },
+];
+
+function HowItWorks() {
+  return (
+    <section id="how" className="bg-slate-50 py-24">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <span className="text-sm font-bold uppercase tracking-widest text-brand-600">Getting started</span>
+          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            From sign-up to fully live in four steps
+          </h2>
+          <p className="mt-4 text-lg text-slate-600">
+            No servers to manage, no installs. EduCloud runs in the cloud and is ready the moment
+            your school is set up.
+          </p>
+        </Reveal>
+
+        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {STEPS.map((s, i) => (
+            <Reveal key={s.title} delay={(i % 4) * 80}>
+              <div className="relative h-full rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1.5 hover:shadow-soft">
+                <span className="absolute right-5 top-5 text-4xl font-extrabold text-slate-100">
+                  {i + 1}
+                </span>
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-600 text-white shadow-lg">
+                  <s.icon className="h-6 w-6" />
+                </span>
+                <h3 className="mt-5 text-lg font-bold text-slate-900">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{s.desc}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------- Security */
+function Security() {
+  const points = [
+    {
+      icon: Database,
+      title: "A dedicated database per school",
+      desc: "Every organization can run on its own isolated database — your data never shares tables with another school.",
+    },
+    {
+      icon: Lock,
+      title: "Role-based access control",
+      desc: "Fine-grained permissions decide exactly what admins, teachers and students can see and do.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Hashed credentials",
+      desc: "Passwords are salted and hashed — never stored or shown in plain text, anywhere.",
+    },
+    {
+      icon: Server,
+      title: "Cloud-hosted & always on",
+      desc: "Runs on managed cloud infrastructure with automatic HTTPS and no maintenance for your school.",
+    },
+  ];
+  return (
+    <section id="security" className="relative overflow-hidden bg-slate-900 py-24">
+      <div className="pointer-events-none absolute -right-24 top-10 h-80 w-80 rounded-full bg-brand-600/30 blur-3xl" />
+      <div className="pointer-events-none absolute -left-16 bottom-0 h-72 w-72 rounded-full bg-violet-600/20 blur-3xl" />
+      <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-brand-200">
+            <ShieldCheck className="h-3.5 w-3.5" /> Security & isolation
+          </span>
+          <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            Your school's data, kept to itself
+          </h2>
+          <p className="mt-4 text-lg text-slate-300">
+            EduCloud is built multi-tenant from the ground up, with true database-per-school
+            isolation for organizations that need it.
+          </p>
+        </Reveal>
+
+        <div className="mt-14 grid gap-6 sm:grid-cols-2">
+          {points.map((p, i) => (
+            <Reveal key={p.title} delay={(i % 2) * 90}>
+              <div className="flex h-full gap-4 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur transition hover:border-white/20">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-500/20 text-brand-200">
+                  <p.icon className="h-5 w-5" />
+                </span>
+                <div>
+                  <h3 className="text-base font-bold text-white">{p.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-300">{p.desc}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ----------------------------------------------------------- Pricing */
+const PLANS = [
+  {
+    name: "Trial",
+    price: "Free",
+    cadence: "30 days",
+    highlight: false,
+    features: ["Up to 50 students", "Up to 20 teachers", "All core modules", "Email support"],
+  },
+  {
+    name: "Basic",
+    price: "₹5,000",
+    cadence: "per year",
+    highlight: false,
+    features: ["Up to 300 students", "Up to 50 teachers", "All modules", "AI assistant"],
+  },
+  {
+    name: "Standard",
+    price: "₹12,000",
+    cadence: "per year",
+    highlight: true,
+    features: ["Up to 800 students", "Up to 100 teachers", "Priority support", "Transport & hostel"],
+  },
+  {
+    name: "Premium",
+    price: "₹25,000",
+    cadence: "per year",
+    highlight: false,
+    features: ["Unlimited students", "Unlimited teachers", "Dedicated database", "Premium support"],
+  },
+];
+
+function Pricing() {
+  return (
+    <section id="pricing" className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
+      <Reveal className="mx-auto max-w-2xl text-center">
+        <span className="text-sm font-bold uppercase tracking-widest text-brand-600">Simple pricing</span>
+        <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+          One plan per school. Grow whenever you need.
+        </h2>
+        <p className="mt-4 text-lg text-slate-600">
+          Start free, then pick the tier that fits your size. Upgrade, renew or change plans anytime
+          from the admin portal.
+        </p>
+      </Reveal>
+
+      <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {PLANS.map((p, i) => (
+          <Reveal key={p.name} delay={(i % 4) * 70}>
+            <div
+              className={`relative flex h-full flex-col rounded-2xl border p-7 transition hover:-translate-y-1.5 ${
+                p.highlight
+                  ? "border-brand-400 bg-white shadow-soft ring-2 ring-brand-200"
+                  : "border-slate-200 bg-white hover:shadow-soft"
+              }`}
+            >
+              {p.highlight && (
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-brand-500 to-brand-600 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow">
+                  Most popular
+                </span>
+              )}
+              <div className="text-sm font-bold uppercase tracking-wide text-slate-500">{p.name}</div>
+              <div className="mt-3 flex items-baseline gap-1.5">
+                <span className="text-3xl font-extrabold text-slate-900">{p.price}</span>
+                <span className="text-sm font-semibold text-slate-400">/ {p.cadence}</span>
+              </div>
+              <ul className="mt-6 space-y-3">
+                {p.features.map((f) => (
+                  <li key={f} className="flex items-start gap-2.5 text-sm text-slate-600">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" /> {f}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={PORTAL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`mt-7 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition ${
+                  p.highlight
+                    ? "bg-gradient-to-r from-brand-500 to-brand-600 text-white shadow-soft hover:opacity-90"
+                    : "border border-slate-300 text-slate-700 hover:border-brand-400 hover:text-brand-600"
+                }`}
+              >
+                Get started
+              </a>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+      <Reveal className="mt-8 text-center">
+        <p className="inline-flex items-center gap-2 text-sm font-medium text-slate-500">
+          <Zap className="h-4 w-4 text-brand-500" /> Not sure which fits? Start on the free trial and
+          upgrade later.
+        </p>
+      </Reveal>
+    </section>
+  );
+}
+
+/* --------------------------------------------------------------- FAQ */
+const FAQS = [
+  {
+    q: "Do we need to install anything?",
+    a: "No. EduCloud is fully cloud-hosted. Everyone signs in from a browser on any device — no servers, downloads or IT setup on your side.",
+  },
+  {
+    q: "Can each school keep its data separate?",
+    a: "Yes. EduCloud is multi-tenant, and organizations can run on a dedicated database so their data is fully isolated from every other school.",
+  },
+  {
+    q: "What can students and teachers see?",
+    a: "Access is role-based. Admins manage the whole school, teachers get classroom tools for their classes, and students see their own homework, results, timetable and notices.",
+  },
+  {
+    q: "Can we change our plan later?",
+    a: "Anytime. Admins can renew or switch between Trial, Basic, Standard and Premium right from the portal, and limits update instantly.",
+  },
+  {
+    q: "How do we get started?",
+    a: "Reach out on WhatsApp and we'll register your school and create your first admin login. You can be live the same day.",
+  },
+];
+
+function FAQ() {
+  return (
+    <section id="faq" className="bg-slate-50 py-24">
+      <div className="mx-auto max-w-3xl px-5 lg:px-8">
+        <Reveal className="text-center">
+          <span className="text-sm font-bold uppercase tracking-widest text-brand-600">Questions</span>
+          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            Frequently asked
+          </h2>
+        </Reveal>
+
+        <div className="mt-12 space-y-4">
+          {FAQS.map((f, i) => (
+            <Reveal key={f.q} delay={(i % 5) * 60}>
+              <details className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-brand-300 open:border-brand-300 open:shadow-soft">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
+                  <span className="flex items-center gap-3 text-base font-bold text-slate-900">
+                    <HelpCircle className="h-5 w-5 shrink-0 text-brand-500" /> {f.q}
+                  </span>
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition group-open:rotate-45 group-open:bg-brand-100 group-open:text-brand-600">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 pl-8 text-sm leading-relaxed text-slate-600">{f.a}</p>
+              </details>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* --------------------------------------------------------------- CTA */
 function CTA() {
   return (
@@ -673,10 +960,14 @@ export default function Page() {
       <Hero />
       <Stats />
       <Features />
+      <HowItWorks />
       <AIAgent />
       <Spotlight />
       <Modules />
+      <Security />
       <Roles />
+      <Pricing />
+      <FAQ />
       <CTA />
       <Footer />
       <WhatsAppButton />

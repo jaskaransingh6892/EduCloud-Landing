@@ -8,7 +8,9 @@ const LINKS = [
   { href: "#features", label: "Features" },
   { href: "#ai", label: "AI Agent" },
   { href: "#modules", label: "Modules" },
-  { href: "#roles", label: "For Roles" },
+  { href: "#security", label: "Security" },
+  { href: "#pricing", label: "Pricing" },
+  { href: "#faq", label: "FAQ" },
 ];
 
 export default function Navbar() {
