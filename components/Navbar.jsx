@@ -33,8 +33,13 @@ export default function Navbar() {
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 lg:px-8">
         <a href="#top" className="flex items-center gap-2.5">
           <img src="/educationcloud-icon.png" alt="EducationCloud" className="h-9 w-9 rounded-xl object-contain" />
-          <span className="text-lg font-extrabold tracking-tight text-slate-900">
-            Education<span className="text-brand-600">Cloud</span>
+          <span className="leading-tight">
+            <span className="block text-lg font-extrabold tracking-tight text-slate-900">
+              Education<span className="text-brand-600">Cloud</span>
+            </span>
+            <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              Making Management Effortless
+            </span>
           </span>
         </a>
 

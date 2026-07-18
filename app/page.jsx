@@ -838,8 +838,13 @@ function Footer() {
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-5 py-10 sm:flex-row lg:px-8">
         <div className="flex items-center gap-2.5">
           <img src="/educationcloud-icon.png" alt="EducationCloud" className="h-9 w-9 rounded-xl object-contain" />
-          <span className="text-lg font-extrabold text-slate-900">
-            Education<span className="text-brand-600">Cloud</span>
+          <span className="leading-tight">
+            <span className="block text-lg font-extrabold text-slate-900">
+              Education<span className="text-brand-600">Cloud</span>
+            </span>
+            <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              Making Management Effortless
+            </span>
           </span>
         </div>
         <p className="text-sm text-slate-500">
