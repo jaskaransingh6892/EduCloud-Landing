@@ -64,7 +64,7 @@ function Hero() {
             </Reveal>
             <Reveal delay={120}>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
-                EduCloud brings students, teachers, houses, extracurriculars, homework, exams and
+                EducationCloud brings students, teachers, houses, extracurriculars, homework, exams and
                 fees together — with role-based access for admins, teachers and students, and a
                 clean, modern experience on every screen.
               </p>
@@ -345,7 +345,7 @@ function AIAgent() {
             An <span className="gradient-text">AI Agent</span> that guides everyone
           </h2>
           <p className="mt-4 text-lg text-slate-600">
-            EduCloud ships with a smart assistant that understands your school. Students, teachers
+            EducationCloud ships with a smart assistant that understands your school. Students, teachers
             and admins simply ask — and it points them to the answer, the page, or the next step.
           </p>
           <ul className="mt-7 space-y-3">
@@ -369,7 +369,7 @@ function AIAgent() {
                   <Bot className="h-5 w-5" />
                 </span>
                 <div>
-                  <div className="text-sm font-bold">EduCloud Assistant</div>
+                  <div className="text-sm font-bold">EducationCloud Assistant</div>
                   <div className="flex items-center gap-1.5 text-xs text-brand-50">
                     <span className="h-2 w-2 rounded-full bg-emerald-300" /> Online
                   </div>
@@ -511,7 +511,7 @@ function Modules() {
           One login. Every department covered.
         </h2>
         <p className="mt-4 text-lg text-slate-600">
-          Beyond the flagship modules, EduCloud ships a complete administrative toolkit.
+          Beyond the flagship modules, EducationCloud ships a complete administrative toolkit.
         </p>
       </Reveal>
 
@@ -645,7 +645,7 @@ function HowItWorks() {
             From sign-up to fully live in four steps
           </h2>
           <p className="mt-4 text-lg text-slate-600">
-            No servers to manage, no installs. EduCloud runs in the cloud and is ready the moment
+            No servers to manage, no installs. EducationCloud runs in the cloud and is ready the moment
             your school is set up.
           </p>
         </Reveal>
@@ -708,7 +708,7 @@ function Security() {
             Your school's data, kept to itself
           </h2>
           <p className="mt-4 text-lg text-slate-300">
-            EduCloud is built multi-tenant from the ground up, with true database-per-school
+            EducationCloud is built multi-tenant from the ground up, with true database-per-school
             isolation for organizations that need it.
           </p>
         </Reveal>
@@ -836,11 +836,11 @@ function Pricing() {
 const FAQS = [
   {
     q: "Do we need to install anything?",
-    a: "No. EduCloud is fully cloud-hosted. Everyone signs in from a browser on any device — no servers, downloads or IT setup on your side.",
+    a: "No. EducationCloud is fully cloud-hosted. Everyone signs in from a browser on any device — no servers, downloads or IT setup on your side.",
   },
   {
     q: "Can each school keep its data separate?",
-    a: "Yes. EduCloud is multi-tenant, and organizations can run on a dedicated database so their data is fully isolated from every other school.",
+    a: "Yes. EducationCloud is multi-tenant, and organizations can run on a dedicated database so their data is fully isolated from every other school.",
   },
   {
     q: "What can students and teachers see?",
@@ -898,7 +898,7 @@ function CTA() {
           <div className="pointer-events-none absolute inset-0 grid-bg opacity-20" />
           <div className="relative">
             <h2 className="mx-auto max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              Bring your whole school online with EduCloud
+              Bring your whole school online with EducationCloud
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-lg text-brand-50">
               One portal for admins, teachers and students — set up in minutes, ready for your whole
@@ -939,14 +939,14 @@ function Footer() {
             <GraduationCap className="h-5 w-5" />
           </span>
           <span className="text-lg font-extrabold text-slate-900">
-            Edu<span className="text-brand-600">Cloud</span>
+            Education<span className="text-brand-600">Cloud</span>
           </span>
         </div>
         <p className="text-sm text-slate-500">
           The Education Portal · Students, staff & everything in between.
         </p>
         <p className="text-sm text-slate-400">
-          © {new Date().getFullYear()} EduCloud. All rights reserved.
+          © {new Date().getFullYear()} EducationCloud. All rights reserved.
         </p>
       </div>
     </footer>

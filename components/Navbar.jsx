@@ -36,7 +36,7 @@ export default function Navbar() {
             <GraduationCap className="h-5 w-5" />
           </span>
           <span className="text-lg font-extrabold tracking-tight text-slate-900">
-            Edu<span className="text-brand-600">Cloud</span>
+            Education<span className="text-brand-600">Cloud</span>
           </span>
         </a>
 

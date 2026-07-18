@@ -1,40 +1,40 @@
 import "./globals.css";
 import { SITE_URL } from "@/lib/config";
 
-const TITLE = "EduCloud — The Complete School Management Portal";
+const TITLE = "EducationCloud — The Complete School Management Portal";
 const DESCRIPTION =
-  "EduCloud runs your entire school from one cloud portal — students, teachers, houses, extracurriculars, homework, exams and fees — with an AI guidance assistant and role-based access for admins, teachers and students.";
+  "EducationCloud runs your entire school from one cloud portal — students, teachers, houses, extracurriculars, homework, exams and fees — with an AI guidance assistant and role-based access for admins, teachers and students.";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: TITLE,
-    template: "%s · EduCloud",
+    template: "%s · EducationCloud",
   },
   description: DESCRIPTION,
-  applicationName: "EduCloud",
+  applicationName: "EducationCloud",
   keywords: [
     "school management software",
     "student information system",
     "SIS",
     "school ERP",
-    "EduCloud",
+    "EducationCloud",
     "education portal",
     "homework management",
     "attendance software",
     "school houses",
     "AI assistant for schools",
   ],
-  authors: [{ name: "EduCloud" }],
-  creator: "EduCloud",
-  publisher: "EduCloud",
+  authors: [{ name: "EducationCloud" }],
+  creator: "EducationCloud",
+  publisher: "EducationCloud",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
     url: SITE_URL,
-    siteName: "EduCloud",
+    siteName: "EducationCloud",
     title: TITLE,
     description: DESCRIPTION,
     locale: "en_US",
@@ -67,7 +67,7 @@ export const viewport = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "EduCloud",
+  name: "EducationCloud",
   applicationCategory: "EducationalApplication",
   operatingSystem: "Web",
   description: DESCRIPTION,
@@ -89,7 +89,7 @@ const jsonLd = {
   ],
   publisher: {
     "@type": "Organization",
-    name: "EduCloud",
+    name: "EducationCloud",
     url: SITE_URL,
   },
 };
