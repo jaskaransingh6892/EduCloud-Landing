@@ -836,8 +836,11 @@ function Footer() {
   return (
     <footer className="border-t border-slate-200 bg-white">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-5 py-10 sm:flex-row lg:px-8">
-        <div className="flex items-center">
-          <img src="/educationcloud-logo.png" alt="EducationCloud" className="h-9 w-auto object-contain" />
+        <div className="flex items-center gap-2.5">
+          <img src="/educationcloud-icon.png" alt="EducationCloud" className="h-9 w-9 rounded-xl object-contain" />
+          <span className="text-lg font-extrabold text-slate-900">
+            Education<span className="text-brand-600">Cloud</span>
+          </span>
         </div>
         <p className="text-sm text-slate-500">
           The Education Portal · Students, staff & everything in between.
