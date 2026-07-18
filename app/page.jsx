@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Reveal from "@/components/Reveal";
+import Pricing from "@/components/Pricing";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { PORTAL_URL, whatsappUrl } from "@/lib/config";
 import {
@@ -729,105 +730,6 @@ function Security() {
           ))}
         </div>
       </div>
-    </section>
-  );
-}
-
-/* ----------------------------------------------------------- Pricing */
-const PLANS = [
-  {
-    name: "Trial",
-    price: "Free",
-    cadence: "30 days",
-    highlight: false,
-    features: ["Up to 50 students", "Up to 20 teachers", "All core modules", "Email support"],
-  },
-  {
-    name: "Basic",
-    price: "₹5,000",
-    cadence: "per year",
-    highlight: false,
-    features: ["Up to 300 students", "Up to 50 teachers", "All modules", "AI assistant"],
-  },
-  {
-    name: "Standard",
-    price: "₹12,000",
-    cadence: "per year",
-    highlight: true,
-    features: ["Up to 800 students", "Up to 100 teachers", "Priority support", "Transport & hostel"],
-  },
-  {
-    name: "Premium",
-    price: "₹25,000",
-    cadence: "per year",
-    highlight: false,
-    features: ["Unlimited students", "Unlimited teachers", "Dedicated database", "Premium support"],
-  },
-];
-
-function Pricing() {
-  return (
-    <section id="pricing" className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
-      <Reveal className="mx-auto max-w-2xl text-center">
-        <span className="text-sm font-bold uppercase tracking-widest text-brand-600">Simple pricing</span>
-        <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-          One plan per school. Grow whenever you need.
-        </h2>
-        <p className="mt-4 text-lg text-slate-600">
-          Start free, then pick the tier that fits your size. Upgrade, renew or change plans anytime
-          from the admin portal.
-        </p>
-      </Reveal>
-
-      <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {PLANS.map((p, i) => (
-          <Reveal key={p.name} delay={(i % 4) * 70}>
-            <div
-              className={`relative flex h-full flex-col rounded-2xl border p-7 transition hover:-translate-y-1.5 ${
-                p.highlight
-                  ? "border-brand-400 bg-white shadow-soft ring-2 ring-brand-200"
-                  : "border-slate-200 bg-white hover:shadow-soft"
-              }`}
-            >
-              {p.highlight && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-brand-500 to-brand-600 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow">
-                  Most popular
-                </span>
-              )}
-              <div className="text-sm font-bold uppercase tracking-wide text-slate-500">{p.name}</div>
-              <div className="mt-3 flex items-baseline gap-1.5">
-                <span className="text-3xl font-extrabold text-slate-900">{p.price}</span>
-                <span className="text-sm font-semibold text-slate-400">/ {p.cadence}</span>
-              </div>
-              <ul className="mt-6 space-y-3">
-                {p.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2.5 text-sm text-slate-600">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" /> {f}
-                  </li>
-                ))}
-              </ul>
-              <a
-                href={PORTAL_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`mt-7 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition ${
-                  p.highlight
-                    ? "bg-gradient-to-r from-brand-500 to-brand-600 text-white shadow-soft hover:opacity-90"
-                    : "border border-slate-300 text-slate-700 hover:border-brand-400 hover:text-brand-600"
-                }`}
-              >
-                Get started
-              </a>
-            </div>
-          </Reveal>
-        ))}
-      </div>
-      <Reveal className="mt-8 text-center">
-        <p className="inline-flex items-center gap-2 text-sm font-medium text-slate-500">
-          <Zap className="h-4 w-4 text-brand-500" /> Not sure which fits? Start on the free trial and
-          upgrade later.
-        </p>
-      </Reveal>
     </section>
   );
 }
