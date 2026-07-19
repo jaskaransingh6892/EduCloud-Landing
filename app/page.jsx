@@ -90,7 +90,7 @@ function Hero() {
             </Reveal>
             <Reveal delay={240}>
               <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-slate-500">
-                {["AI-guided assistant", "4 role types", "15+ modules", "Multi-organization"].map((t) => (
+                {["AI-guided assistant", "5 role types", "25+ modules", "Parent app & online fees"].map((t) => (
                   <span key={t} className="inline-flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-brand-500" /> {t}
                   </span>
@@ -190,8 +190,8 @@ function HeroMock() {
 function Stats() {
   const items = [
     { v: "1", k: "Unified portal" },
-    { v: "4", k: "Role types" },
-    { v: "15+", k: "Modules" },
+    { v: "5", k: "Role types" },
+    { v: "25+", k: "Modules" },
     { v: "∞", k: "Organizations" },
   ];
   return (
@@ -276,6 +276,39 @@ const FEATURES = [
       "File attachments per subject",
       "Sections, subjects & rosters",
       "Move students between classes",
+    ],
+  },
+  {
+    icon: UserPlus,
+    title: "Parent Portal",
+    color: "from-rose-500 to-pink-600",
+    points: [
+      "Parents follow every child in one login",
+      "Attendance, homework, results & fees",
+      "Absence & fee alerts to parents",
+      "Report cards on demand",
+    ],
+  },
+  {
+    icon: Wallet,
+    title: "Fees & Online Payment",
+    color: "from-green-500 to-emerald-600",
+    points: [
+      "Structures, bills & concessions",
+      "Pay online via Razorpay",
+      "Auto-reconciled receipts",
+      "Defaulters & collection reports",
+    ],
+  },
+  {
+    icon: BellRing,
+    title: "Notifications & Messaging",
+    color: "from-cyan-500 to-blue-600",
+    points: [
+      "In-app, Email, SMS & WhatsApp",
+      "Automatic absence & fee reminders",
+      "Circulars reach the right audience",
+      "Installable app with device alerts",
     ],
   },
 ];
@@ -501,6 +534,18 @@ const MODULES = [
   { icon: Trophy, label: "Academic Achievements" },
   { icon: CalendarDays, label: "Leave Management" },
   { icon: GraduationCap, label: "LMS & Courses" },
+  { icon: UserPlus, label: "Parent Portal" },
+  { icon: FileText, label: "Report Cards (PDF)" },
+  { icon: ClipboardCheck, label: "Online Quizzes" },
+  { icon: CalendarDays, label: "Calendar & Events" },
+  { icon: HelpCircle, label: "Helpdesk & Tickets" },
+  { icon: ShieldCheck, label: "Student Health Records" },
+  { icon: FileText, label: "Document Repository" },
+  { icon: Users, label: "Visitor / Gate Pass" },
+  { icon: Wallet, label: "Canteen Wallet" },
+  { icon: GraduationCap, label: "Alumni Directory" },
+  { icon: FileText, label: "Certificates & TC" },
+  { icon: Rocket, label: "Bulk Excel Import" },
 ];
 
 function Modules() {
@@ -570,6 +615,18 @@ const ROLES = [
       "Results, achievements & notices",
     ],
   },
+  {
+    icon: UserPlus,
+    title: "Parents",
+    color: "from-rose-500 to-pink-600",
+    desc: "Stay close to every child.",
+    items: [
+      "One login for all their children",
+      "Attendance, homework & results",
+      "Pay fees online & get receipts",
+      "Absence, fee & result alerts",
+    ],
+  },
 ];
 
 function Roles() {
@@ -585,7 +642,7 @@ function Roles() {
           </h2>
         </Reveal>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {ROLES.map((r, i) => (
             <Reveal key={r.title} delay={i * 90}>
               <div className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-7 transition hover:-translate-y-1.5 hover:shadow-soft">
