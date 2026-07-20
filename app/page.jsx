@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import Reveal from "@/components/Reveal";
 import Pricing from "@/components/Pricing";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import CountUp from "@/components/CountUp";
 import { PORTAL_URL, whatsappUrl } from "@/lib/config";
 import {
   GraduationCap,
@@ -46,8 +47,9 @@ import {
 function Hero() {
   return (
     <section id="top" className="relative overflow-hidden grid-bg pt-32 pb-20 lg:pt-40 lg:pb-28">
-      <div className="pointer-events-none absolute -top-32 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-brand-300/30 blur-3xl" />
-      <div className="pointer-events-none absolute -right-24 top-24 h-72 w-72 rounded-full bg-violet-300/30 blur-3xl" />
+      <div className="animate-blob pointer-events-none absolute -top-32 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-brand-300/30 blur-3xl" />
+      <div className="animate-blob-2 pointer-events-none absolute -right-24 top-24 h-72 w-72 rounded-full bg-violet-300/30 blur-3xl" />
+      <div className="animate-blob pointer-events-none absolute -left-16 bottom-8 h-64 w-64 rounded-full bg-fuchsia-300/20 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
         <div className="grid items-center gap-14 lg:grid-cols-2">
@@ -76,9 +78,9 @@ function Hero() {
                   href={PORTAL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 px-6 py-3.5 text-sm font-bold text-white shadow-soft transition hover:opacity-90"
+                  className="cta-shine group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 px-6 py-3.5 text-sm font-bold text-white shadow-soft transition hover:opacity-95 hover:shadow-lg hover:shadow-brand-500/30"
                 >
-                  Launch portal <ArrowRight className="h-4 w-4" />
+                  Launch portal <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </a>
                 <a
                   href="#features"
@@ -199,7 +201,7 @@ function Stats() {
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-5 py-10 sm:grid-cols-4 lg:px-8">
         {items.map((s, i) => (
           <Reveal key={s.k} delay={i * 60} className="text-center">
-            <div className="text-4xl font-extrabold gradient-text">{s.v}</div>
+            <CountUp value={s.v} className="block text-4xl font-extrabold gradient-text" />
             <div className="mt-1 text-sm font-semibold uppercase tracking-wide text-slate-500">
               {s.k}
             </div>
@@ -564,8 +566,8 @@ function Modules() {
       <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {MODULES.map((m, i) => (
           <Reveal key={m.label} delay={(i % 4) * 60}>
-            <div className="flex h-full items-center gap-3.5 rounded-xl border border-slate-200 bg-white p-4 transition hover:border-brand-300 hover:bg-brand-50/40">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
+            <div className="card-hover group flex h-full items-center gap-3.5 rounded-xl border border-slate-200 bg-white p-4 hover:border-brand-300 hover:bg-brand-50/40">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600 transition-transform duration-300 group-hover:scale-110 group-hover:bg-brand-100">
                 <m.icon className="h-5 w-5" />
               </span>
               <span className="text-sm font-semibold text-slate-700">{m.label}</span>
