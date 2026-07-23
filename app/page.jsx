@@ -1,8 +1,8 @@
 import Navbar from "@/components/Navbar";
 import Reveal from "@/components/Reveal";
 import Pricing from "@/components/Pricing";
+import Stats from "@/components/Stats";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import CountUp from "@/components/CountUp";
 import { PORTAL_URL, whatsappUrl } from "@/lib/config";
 import {
   GraduationCap,
@@ -185,30 +185,6 @@ function HeroMock() {
         </div>
       </div>
     </div>
-  );
-}
-
-/* ------------------------------------------------------------- Stats */
-function Stats() {
-  const items = [
-    { v: "1", k: "Unified portal" },
-    { v: "5", k: "Role types" },
-    { v: "25+", k: "Modules" },
-    { v: "∞", k: "Organizations" },
-  ];
-  return (
-    <section className="border-y border-slate-200 bg-slate-50">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-5 py-10 sm:grid-cols-4 lg:px-8">
-        {items.map((s, i) => (
-          <Reveal key={s.k} delay={i * 60} className="text-center">
-            <CountUp value={s.v} className="block text-4xl font-extrabold gradient-text" />
-            <div className="mt-1 text-sm font-semibold uppercase tracking-wide text-slate-500">
-              {s.k}
-            </div>
-          </Reveal>
-        ))}
-      </div>
-    </section>
   );
 }
 
