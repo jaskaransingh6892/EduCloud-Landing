@@ -1,0 +1,24 @@
+# Render.com Blueprint — EducationCloud marketing/landing site (Next.js static export).
+# This repo holds ONLY the landing page; the ASP.NET portal lives in its own repo.
+# In Render: New + → Blueprint → connect this repo.
+services:
+  - type: web
+    name: educloud-landing
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    autoDeploy: true
+    # The marketing site lives on the root domain and www.
+    domains:
+      - educationcloud.co.in
+      - www.educationcloud.co.in
+    envVars:
+      - key: NODE_VERSION
+        value: 20.11.1
+      - key: NEXT_PUBLIC_SITE_URL
+        value: https://educationcloud.co.in
+      # Point this at the portal's public URL (the app subdomain).
+      - key: NEXT_PUBLIC_PORTAL_URL
+        value: https://app.educationcloud.co.in/Home/Login
+      - key: NEXT_PUBLIC_WHATSAPP_NUMBER
+        value: "918968430482"
