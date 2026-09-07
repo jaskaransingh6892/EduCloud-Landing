@@ -885,9 +885,23 @@ function Footer() {
         <p className="text-sm text-slate-500">
           The Education Portal · Students, staff & everything in between.
         </p>
-        <p className="text-sm text-slate-400">
-          © {new Date().getFullYear()} EducationCloud. All rights reserved.
-        </p>
+        {/* Names the owner, not just the product: the rights sit with The HNX. */}
+        <div className="flex flex-col items-center gap-1 sm:items-end">
+          <p className="text-sm text-slate-400">
+            EducationCloud is a product of{" "}
+            <a
+              href="https://thehnx.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-brand-600 underline-offset-2 hover:underline"
+            >
+              The HNX
+            </a>
+          </p>
+          <p className="text-sm text-slate-400">
+            © {new Date().getFullYear()} The HNX. All rights reserved.
+          </p>
+        </div>
       </div>
     </footer>
   );
